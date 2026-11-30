@@ -42,3 +42,4 @@
 20261127 | 삼성·LG 블프 가전 행사: 2품목 이상 동시 구매 다품목 혜택, 11/30 마감 | C | orange | 8장 poster, table, compare, table, steps, checklist | 승인 만료 (Actions)
 20261128 | 겨울 가습기 세척 주기: 물은 매일, 물통·진동자는 이틀마다 | B | navy | 8장 table, formula, table, compare, steps, checklist | IG 발행 성공 · FB 발행 성공 · IG 릴스 성공 · FB 릴스 성공 · 카드 슬라이드 사용 (Actions)
 20261129 | 가전 AS 보증 기간·출장비: 보증 후 출장비 기본 28,000원 | D | white | 8장 table, formula, compare, steps, table, checklist | 승인 만료 (Actions)
+20261130 | 11월 가전 핵심 3가지: 정수기 렌탈 4년 구매보다 46만 원 더 | B | navy | 7장 table, formula, compare, table, checklist | 승인 만료 (Actions)
