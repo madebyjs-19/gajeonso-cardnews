@@ -43,3 +43,4 @@
 20261128 | 겨울 가습기 세척 주기: 물은 매일, 물통·진동자는 이틀마다 | B | navy | 8장 table, formula, table, compare, steps, checklist | IG 발행 성공 · FB 발행 성공 · IG 릴스 성공 · FB 릴스 성공 · 카드 슬라이드 사용 (Actions)
 20261129 | 가전 AS 보증 기간·출장비: 보증 후 출장비 기본 28,000원 | D | white | 8장 table, formula, compare, steps, table, checklist | 승인 만료 (Actions)
 20261130 | 11월 가전 핵심 3가지: 정수기 렌탈 4년 구매보다 46만 원 더 | B | navy | 7장 table, formula, compare, table, checklist | 승인 만료 (Actions)
+20261201 | 전기장판 화재 예방: 난방 사고 64%가 전기장판, 접어 쓰면 안 되는 이유 | B | navy | 8장 table, compare, formula, steps, table, checklist | 승인 만료 (Actions)
