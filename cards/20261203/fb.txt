@@ -1,0 +1,20 @@
+온풍기·히터·라디에이터, 1시간 전기요금은 종류보다 소비전력(W)이 정합니다.
+
+- 2kW 난방기 1시간 = 2kWh → 누진 1단계 약 240원 · 2단계 약 429원 · 3단계 약 615원
+- 선풍기형 전기히터 700~1,000W는 1시간 약 150~215원, 전기온풍기 2,000~3,000W는 약 429~644원(2단계 기준)
+- 2kW 온풍기를 하루 3시간 한 달 쓰면 월 200kWh 집은 약 39,300원, 380kWh 집은 약 59,200원 늘어납니다
+
+난방기 켜기 전에 저장해두세요 / 난방기 고민 중인 분께 보내주세요
+
+참고자료
+한국전력 사이버지점 · 주택용 전기요금표(2023.11.9 적용): https://cyber.kepco.co.kr/ckepco/front/jsp/CY/E/E/CYEEHP00101.jsp
+대한민국 정책브리핑 · '전기 먹는 하마' 온풍기, 전기요금이 무려…(2011.12.2): https://korea.kr/news/policyBriefingView.do?newsId=148723329
+미국 에너지부 Energy Saver · Electric Resistance Heating: https://www.energy.gov/energysaver/home-heating-systems/electric-resistance-heating
+드롱기 · Radia S Easytronic 오일 라디에이터 제품 정보: https://www.delonghi.com/en-nz/p/radias-radias-easytronic-oil-filled-radiator-trrse0920t/TRRSE0920T.html
+
+전력량요금 기준 계산(기후환경·연료비조정요금, 부가세, 전력기금 별도)
+정확한 수치는 모델·현장별 확인 필요
+상담문의 · 하마준수
+카카오톡 상담: http://pf.kakao.com/_PHwrX/chat
+
+#하마준수 #온풍기전기세 #난방비절약 #전기요금계산
