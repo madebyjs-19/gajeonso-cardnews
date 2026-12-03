@@ -45,3 +45,4 @@
 20261130 | 11월 가전 핵심 3가지: 정수기 렌탈 4년 구매보다 46만 원 더 | B | navy | 7장 table, formula, compare, table, checklist | 승인 만료 (Actions)
 20261201 | 전기장판 화재 예방: 난방 사고 64%가 전기장판, 접어 쓰면 안 되는 이유 | B | navy | 8장 table, compare, formula, steps, table, checklist | 승인 만료 (Actions)
 20261202 | 베란다 세탁기 동파 예방: 영하 5℃ 예보면 남은 물 3곳 빼기 | B | navy | 8장 table, steps, compare, table, formula, checklist | 승인 만료 (Actions)
+20261203 | 온풍기·히터·라디에이터 1시간 전기요금: 2kW면 누진 구간별 240~615원 | B | ice | 8장 table, formula, table, compare, steps, checklist | 승인 만료 (Actions)
