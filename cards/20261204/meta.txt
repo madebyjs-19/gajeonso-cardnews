@@ -1,0 +1,1 @@
+20261204 | 겨울 무선청소기 배터리: 5℃ 이하선 충전 안 될 수 있음, 권장 10~30℃ | B | navy | 8장 table, compare, formula, table, steps, checklist
