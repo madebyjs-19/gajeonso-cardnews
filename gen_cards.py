@@ -1465,7 +1465,11 @@ def lab_cta(c, spec, n, ctx):
     yy = qy + (qs - len(dm) * 48 - 40) / 2
     for ln in dm:
         c.text(tx, BL(yy, 34), ln, f2, ICE, "ls"); yy += 48
-    c.text(tx, BL(yy + 8, 22), "QR을 찍으면 상담 채팅으로 연결됩니다", font("medium", 22), NAVY_NOTE, "ls")
+    kw = str(spec.get("keyword", "")).strip().strip("'\"")[:8]
+    if kw:  # 게시물별 상담 키워드: 착착이 첫 메시지로 어느 카드뉴스에서 왔는지 기록한다
+        c.text(tx, BL(yy + 8, 26), f"QR 찍고 '{kw}'라고 보내 주세요", font("bold", 26), ORANGE, "ls")
+    else:
+        c.text(tx, BL(yy + 8, 22), "QR을 찍으면 상담 채팅으로 연결됩니다", font("medium", 22), NAVY_NOTE, "ls")
     lg, m = _medal(104)
     c.d.ellipse(((x1 - 3) * S, (1150 - 3) * S, (x1 + 107) * S, (1257) * S), fill=NAVY)
     c.img.paste(lg, (x1 * S, 1150 * S), m)
