@@ -16,7 +16,7 @@ import qrcode
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONT_DIR = os.environ.get("GAJEONSO_FONT_DIR", os.path.join(HERE, "fonts"))
 LOGO = os.path.join(HERE, "hamajunsu_logo.png")
-QR_URL = "http://pf.kakao.com/_PHwrX/chat"
+QR_URL = "http://pf.kakao.com/_sxbyeX/chat"
 CONSULT_TEXT = "상담문의 · 하마준수"
 
 W, H, S = 1080, 1350, 2  # S: 슈퍼샘플링 배율(부드러운 선·글자)
