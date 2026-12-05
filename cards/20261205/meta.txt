@@ -1,0 +1,1 @@
+20261205 | 난방가전 전기요금 누진 구간: 400kWh 넘으면 단가 2.6배(120→307.3원) | B | ice | 8장 formula, table, steps, table, compare, checklist
