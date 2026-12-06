@@ -1,0 +1,1 @@
+20261206 | 겨울 냉장고 설정: 냉장 3℃·냉동 -18~-20℃면 충분, 냉장 '강'(0~1℃)은 식품 얼 수 있음 | B | navy | 8장 table, compare, formula, steps, table, checklist
