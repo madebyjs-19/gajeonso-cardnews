@@ -48,3 +48,4 @@
 20261203 | 온풍기·히터·라디에이터 1시간 전기요금: 2kW면 누진 구간별 240~615원 | B | ice | 8장 table, formula, table, compare, steps, checklist | 승인 만료 (Actions)
 20261204 | 겨울 무선청소기 배터리: 5℃ 이하선 충전 안 될 수 있음, 권장 10~30℃ | B | navy | 8장 table, compare, formula, table, steps, checklist | 승인 만료 (Actions)
 20261205 | 난방가전 전기요금 누진 구간: 400kWh 넘으면 단가 2.6배(120→307.3원) | B | ice | 8장 formula, table, steps, table, compare, checklist | 승인 만료 (Actions)
+20261206 | 겨울 냉장고 설정: 냉장 3℃·냉동 -18~-20℃면 충분, 냉장 '강'(0~1℃)은 식품 얼 수 있음 | B | navy | 8장 table, compare, formula, steps, table, checklist | 승인 만료 (Actions)
