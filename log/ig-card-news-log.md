@@ -49,3 +49,4 @@
 20261204 | 겨울 무선청소기 배터리: 5℃ 이하선 충전 안 될 수 있음, 권장 10~30℃ | B | navy | 8장 table, compare, formula, table, steps, checklist | 승인 만료 (Actions)
 20261205 | 난방가전 전기요금 누진 구간: 400kWh 넘으면 단가 2.6배(120→307.3원) | B | ice | 8장 formula, table, steps, table, compare, checklist | 승인 만료 (Actions)
 20261206 | 겨울 냉장고 설정: 냉장 3℃·냉동 -18~-20℃면 충분, 냉장 '강'(0~1℃)은 식품 얼 수 있음 | B | navy | 8장 table, compare, formula, steps, table, checklist | 승인 만료 (Actions)
+20261207 | 부모님 선물 안마의자 vs 리클라이너: 전신 안마의자는 세로 190cm 공간, 무게 142kg vs 44kg | B | ice | 8장 table, compare, table, formula, steps, checklist | 승인 만료 (Actions)
