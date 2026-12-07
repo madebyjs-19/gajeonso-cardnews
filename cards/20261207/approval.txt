@@ -1,0 +1,31 @@
+[하마준수 카드뉴스 승인 요청 20261207]
+주제: 부모님 선물 안마의자 vs 전동 리클라이너 — 전신 안마의자는 가로 80·세로 190·높이 120cm 여유 공간 권장(LG), 예시 모델 펼친 깊이 1,800mm vs 1,610mm, 무게 142kg vs 44kg, 안마의자 240W 하루 1시간 월 약 864원(누진 1단계)
+유형: B(비교·계산)
+표지색·장수: ice / 8장(서로 다른 메시지 6개: 결론 요약, 두 제품 스펙 비교, 전신형 vs 컴팩트형, 전기요금 계산, 줄자 재는 순서, 저장용 체크리스트)
+내용 카드: table, compare, table, formula, steps, checklist(table 2회 비연속, 직전 1206 table·compare·formula·steps·table·checklist, 1205 조합과 다름)
+색 선택 이유: 두 제품 비교·전기요금 계산 → 의미 규칙상 ice(직전 1206 navy와도 다름)
+주제 선정: 계획대로(12/7 계획 날). 48시간 내 1차 출처로 확인되는 가전 리콜·애플 출시·지원금 시작/마감·대형 할인 신규 발표 없음(12/3 국가기술표준원 겨울용품 리콜은 48시간 밖, 전기매트는 12/1에 다룸)
+공유 동기: 연말 부모님 선물로 안마의자·리클라이너를 고민하는 자녀가 형제·배우자에게 "사기 전에 거실 세로 190cm부터 재 보자" 하고 보내기 좋은 주제
+metrics 반영: 표본이 적어 단정 안 함. 리포트에서 반응이 나온 '두 제품 비교 + 비용' 형태를 따라 compare·formula 넣음
+표지 제목 형태: 사실형("안마의자 vs 리클라이너 세로 190cm부터 재세요", 직전 질문·손실형과 번갈아), 부제 "예시 모델 무게 142kg vs 44kg"
+
+수치와 출처(전체 링크, 12.7 원문 확인)
+- 전신형 설치 여유 공간 가로 80cm·세로 190cm·높이 120cm(등받이·다리 받침 조절 대비, 제품마다 상이), 평균 소비전력 약 110~130W·하루 1시간 월 3.3~3.9kWh·월 500~1,000원, 키 150cm 이하·185cm 이상·100kg 이상 체험 권장 — LG전자 안마의자 FAQ: https://www.lge.co.kr/story/faq/massage-chairs-faq
+- MH60G 800×1,200×1,630mm, 리클라이닝 800×1,140×1,800mm, 142kg, 240W, 220V 60Hz(단종, 2024.7.19 기준 정보) — LG전자: https://www.lge.co.kr/product/massage-chairs/mh60g
+- MH20MM 753×1,127×1,007mm, 리클라이닝 753×850×1,307mm, 58kg, 60W(단종) — LG전자: https://www.lge.co.kr/product/massage-chairs/mh20mm
+- HTL RS-11200 W810×D930~1,610×H1,000mm, 44kg, AC100~240V 2.4A, 3~5층 계단 배송 추가비 — 코스트코: https://www.costco.co.kr/FurnitureBeddingHome/Living-Room/Sofas/HTL-Grain-Leather-Power-Recliner-Sofa/p/674690
+- 사트바 모션스윙 1인 W710×D780~1,680×H1,130mm, 15W — 코스트코: https://www.costco.co.kr/FurnitureBeddingHome/Living-Room/Sofas/Satva-Top-Grain-Leather-Motion-Swing-Elec-Recliner/p/690343
+- 주택용 저압 1단계 120.0원/kWh, 3단계 307.3원/kWh — 한국전력 전기요금표: https://cyber.kepco.co.kr/ckepco/front/jsp/CY/E/E/CYEEHP00101.jsp
+- 계산: 240W×1h×30일=7.2kWh → ×120원=864원, ×307.3원≈2,213원(기본요금·부가세·기금 별도), 깊이 차이 1,800-1,307=493mm≈49cm
+
+제품 이미지: 일러스트 사용(안마의자 전용 도면이 없어 illust:generic, 특정 모델 없음, 사용권 문제 없음, 카드에 일러스트 표기)
+연구소 디자인: 적용(모눈·FILE 라벨·로고 칸 확인), LOGO_OK top-right, 대체 폰트 없음
+상담 키워드: 안마의자
+릴스 훅: 안마의자랑 리클라이너, 무게 세 배 달라요(숫자형, 직전 질문형과 다름) — 대사 공백 제외 18/16/17자, 합계 51자
+릴스 컨셉: Side Switch 자리 바꾸기 토론(A냐 B냐 선택 고민 주제에 맞고, 직전 5회 Time Jump·Detective·Nature Documentary·Lab Test·Appliance POV와 겹치지 않음)
+
+미확인 항목
+- 예시 안마의자 MH60G·MH20MM은 단종 모델(공식 사양이 남아 있는 비교용), 현재 판매 모델은 치수가 다를 수 있음
+- LG 소비전력: 스펙표(MH60G 240W, MH20MM 60W)와 FAQ 평균(110~130W)이 다름 → 카드는 스펙표 240W로 계산하고 FAQ 월 500~1,000원 범위를 함께 표기
+- 리클라이너 수치는 제조사 공식몰이 아닌 코스트코 판매 상세(제조사 표기) 기준, HTL 제품은 W 대신 2.4A로 표기
+- 리클라이너 벽 간격·바닥 하중 공식 기준은 찾지 못해 카드에 넣지 않음
