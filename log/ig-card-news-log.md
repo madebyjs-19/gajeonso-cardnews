@@ -51,3 +51,4 @@
 20261206 | 겨울 냉장고 설정: 냉장 3℃·냉동 -18~-20℃면 충분, 냉장 '강'(0~1℃)은 식품 얼 수 있음 | B | navy | 8장 table, compare, formula, steps, table, checklist | 승인 만료 (Actions)
 20261207 | 부모님 선물 안마의자 vs 리클라이너: 전신 안마의자는 세로 190cm 공간, 무게 142kg vs 44kg | B | ice | 8장 table, compare, table, formula, steps, checklist | 승인 만료 (Actions)
 20261208 | 공기청정기 평수 고르기: 표준사용면적은 거실 면적의 1.3배 이상(7평이면 30㎡) | B | navy | 8장 formula, table, compare, table, steps, checklist | 승인 만료 (Actions)
+20261209 | 무선청소기 vs 로봇청소기 선물: 로봇 문턱 넘김 2~4.5cm(모델별), 문턱·가구 밑 높이로 고르기 | B | ice | 8장 table, compare, formula, table, steps, checklist | IG 발행 성공 · FB 발행 성공 · IG 릴스 성공 · FB 릴스 성공 · Flow 영상 사용 (Actions)
