@@ -1,0 +1,31 @@
+[하마준수 카드뉴스 승인 요청 20261210]
+주제: 노트북·태블릿 선물 전 확인 — 보증(노트북 본체 1년·메인보드 2년, 갤럭시 탭 26년 구입분부터 2년, iPad 1년)·용량(표기보다 실제가 적음, Windows 11 64GB·4GB 이상)·화면(인치=대각선)·온라인 반품 7일
+유형: B(구매 가이드)
+표지색·장수: navy / 8장(계산+비교+절차 메시지 6개라 8장)
+내용 카드: table, formula, table, compare, steps, checklist(table 2회 비연속, 직전 1209와 순서 다름)
+색 선택 이유: 정보·가이드 → navy(직전 1209 ice와 다름)
+주제 선정: 계획대로(48시간 내 리콜·애플·지원금·대형 할인 신규 발표 없음)
+공유 동기: 노트북·태블릿을 선물하려는 가족에게 보낼 체크리스트
+metrics 반영: 표본 적어 단정 안 함, 보증 주제·8장 구성 유지
+표지 제목 형태: 질문·손실형("노트북·태블릿 선물, 보증 1년인 줄 아셨나요?", 직전 사실형과 번갈아), 부제 "갤럭시 탭은 26년 구입분부터 2년"
+
+수치와 출처(전체 링크, 12.10 원문 확인)
+- 삼성 품질보증: 일반 1년, 메인보드(PC) 2년, 태블릿 26.1.1 이후 구입 2년, 배터리 1년, 구입일 기준·증빙 없으면 생산월+3개월 — 삼성전자서비스: https://www.samsungsvc.co.kr/info/fee?tab=assure
+- 갤럭시 탭 1년→2년, PC는 기존 정책 — 삼성전자 공지(2025.12.30): https://www.samsung.com/sec/support/newsalert/3685
+- iPad 하드웨어 보증 최초 소매 구입일부터 1년 — Apple 한국 보증서: https://www.apple.com/kr/legal/warranty/products/cdrs-warranty-korean.html
+- Mac 노트북 1년, 마더보드 2년 — Apple 보증서: https://www.apple.com/legal/warranty/products/embedded-mac-portable-warranty-korean.html
+- 1GB=10억 바이트·실제 용량 더 적음, iPad 11형 128·256·512GB, 대각선 27.59cm — Apple iPad 11형 사양: https://www.apple.com/kr/ipad-11/specs/ , MacBook Air 사양: https://www.apple.com/kr/macbook-air/specs/
+- Windows 11 최소 메모리 4GB·저장 64GB — Microsoft: https://www.microsoft.com/en-us/windows/windows-11-specifications
+- 청약철회 7일, 표시와 다르면 3개월·안 날부터 30일 — 찾기쉬운 생활법령정보: https://www.easylaw.go.kr/CSA/template/hwp/csm/2985/2-3-1-1/parsed/content.view.html
+- 계산: 11×2.54=27.94 → 약 27.9cm, 13인치 ≈ 33cm, 15인치 ≈ 38.1cm
+
+제품 이미지: 일러스트 사용(illust:tv 화면 대각선 도면, 태블릿 전용 도면 없음. 뉴스룸 사진은 인물 포함·배경 제거 실패로 미사용)
+연구소 디자인: 적용, LOGO_OK top-right, 대체 폰트 없음
+상담 키워드: 노트북
+릴스 훅: 태블릿 선물, 보증 1년인 줄 아셨죠?(질문형, 직전 반전형과 다름) — 대사 공백 제외 16/15/18자, 합계 49자
+릴스 컨셉: Lab Test 실험실 검증(줄자로 화면 대각선 재기, 직전 5회와 안 겹침)
+
+미확인 항목
+- 삼성 노트북 본체 1년은 일반 제품 기준(노트북 별도 표기 없음), '메인보드(PC) 2년'의 노트북 포함 여부는 문구상 불명확
+- 다른 브랜드 보증은 미확인이라 제외
+- 오프라인 매장 구매는 7일 청약철회 대상이 아님(카드에 '온라인 구매'로 한정 표기)
