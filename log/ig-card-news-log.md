@@ -53,3 +53,4 @@
 20261208 | 공기청정기 평수 고르기: 표준사용면적은 거실 면적의 1.3배 이상(7평이면 30㎡) | B | navy | 8장 formula, table, compare, table, steps, checklist | 승인 만료 (Actions)
 20261209 | 무선청소기 vs 로봇청소기 선물: 로봇 문턱 넘김 2~4.5cm(모델별), 문턱·가구 밑 높이로 고르기 | B | ice | 8장 table, compare, formula, table, steps, checklist | IG 발행 성공 · FB 발행 성공 · IG 릴스 성공 · FB 릴스 성공 · Flow 영상 사용 (Actions)
 20261210 | 노트북·태블릿 선물 전 확인: 노트북 보증 1년(메인보드 2년)·갤럭시 탭 26년 구입분 2년, 실제 용량은 표기보다 적음 | B | navy | 8장 table, formula, table, compare, steps, checklist | IG 발행 성공 · FB 발행 성공 · IG 릴스 성공 · FB 릴스 성공 · 카드 슬라이드 사용 (Actions)
+20261211 | 뉴트리불렛 600·900W 블렌더 용기 리콜: 미국 약 3,150만 대, 입구 손상 시 사용 중지·1분 이내 사용 | A | navy | 8장 table, compare, table, formula, steps, checklist | IG 발행 성공 · FB 발행 성공 · IG 릴스 성공 · FB 릴스 성공 · 카드 슬라이드 사용 (Actions)
