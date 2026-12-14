@@ -56,3 +56,4 @@
 20261211 | 뉴트리불렛 600·900W 블렌더 용기 리콜: 미국 약 3,150만 대, 입구 손상 시 사용 중지·1분 이내 사용 | A | navy | 8장 table, compare, table, formula, steps, checklist | IG 발행 성공 · FB 발행 성공 · IG 릴스 성공 · FB 릴스 성공 · 카드 슬라이드 사용 (Actions)
 20261212 | 연말 가전 선물 예산표: 10만 원대 이어폰 159,000원~, 30만 원대 공기청정기 389,000원, 50만 원대 워치 569,000원(공식몰 표시가) | B | ice | 8장 table, compare, formula, compare, table, checklist | IG 발행 성공 · FB 발행 성공 · IG 릴스 성공 · FB 릴스 성공 · 카드 슬라이드 사용 (Actions)
 20261213 | 가전 AS 받기 전 확인: 출장비 평일 28,000원·야간주말 33,000원, 보증 일반 1년·에어컨 2년 안 정상 고장은 무상 | D | white | 8장 formula, table, compare, table, steps, checklist | IG 발행 성공 · FB 발행 성공 · IG 릴스 성공 · FB 릴스 성공 · 카드 슬라이드 사용 (Actions)
+20261214 | 겨울 결로·제습기 사용법: 실내 20℃에서 습도 60%면 12℃ 표면부터 결로(50%면 9.3℃), 국토부 관리 목표 습도 50% 이하 | B | navy | 8장 formula, table, compare, steps, table, checklist | 승인 만료 (Actions)
