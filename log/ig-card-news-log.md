@@ -62,3 +62,4 @@
 20261216 | 공기청정기 필터 유지비: 호환 필터 20개 중 탈취 기준 4개만 통과, 호환은 정품의 30~56% 가격, 정품 세트 42,800~89,000원·LG 360 연 89,000원(12개월 주기) | B | ice | 7장 table, formula, compare, checklist, table | IG 발행 성공 · FB 발행 성공 · IG 릴스 성공 · FB 릴스 성공 · 카드 슬라이드 사용 (Actions)
 20261217 | 패딩 세탁: 물세탁(란제리/울 코스) 후 약 24시간 자연 건조, 건조기 패딩 리프레쉬(35~40℃·최대 2kg)·의류관리기는 마른 패딩 볼륨용 한 벌씩 | B | navy | 8장 table, steps, compare, formula, checklist, table | 승인 만료 (Actions)
 20261218 | 세탁기 통세척: 월 1회·알림 뜨면 바로(삼성 통돌이 20~25회·LG 드럼 약 30회), 6개월 밀리면 연속 3회(LG), 염소계 150~300ml vs 산소계 클리너 혼용 금지 | B | navy | 8장 table, compare, table, steps, formula, checklist | IG 발행 성공 · FB 발행 성공 · IG 릴스 성공 · FB 릴스 성공 · 카드 슬라이드 사용 (Actions)
+20261219 | 겨울 이불 건조기: 이불은 1장·드럼 절반까지(LG), 이불 자주 빨면 20kg 이상 추천(LG), 삼성 20kg도 이불 4kg 이내(자사 실험치), 동·식물성 충전재 건조 금지 | B | navy | 8장 formula, table, compare, steps, table, checklist | IG 발행 성공 · FB 발행 성공 · IG 릴스 성공 · FB 릴스 성공 · 카드 슬라이드 사용 (Actions)
