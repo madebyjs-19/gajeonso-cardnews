@@ -1,0 +1,19 @@
+통닭 1마리 굽는 전기, 에어프라이어는 오븐의 절반 이하입니다(0.54kWh vs 1.157kWh).
+
+요리별 실측(예열 포함, 영국 소비자단체 Which? 시험): 통닭 1.3kg 0.54 vs 1.157kWh, 냉동감자 320g 0.287 vs 0.863kWh, 케이크 0.223 vs 0.71kWh
+우리 집 요금으로(한전 주택용 12월 단가, 전력량요금만): 통닭 1마리 1단계 에어 65원·오븐 139원, 누진 3단계(400kWh 초과) 에어 166원·오븐 356원
+단, 바스켓은 절반만 채우는 게 권장이라 여러 명·여러 요리를 한 번에 굽는 날은 오븐 한 번이 나을 수 있습니다. 빈 바스켓에 종이호일만 넣고 예열하지 마세요(국가기술표준원)
+
+연말 요리 전에 볼 수 있게 저장해두세요 / 요리 준비하는 분께 보내주세요
+
+참고자료
+- Which? 「Air fryer vs oven: energy cost and cooking results compared」(which.co.uk): https://www.which.co.uk/reviews/air-fryers/article/air-fryer-vs-oven-energy-cost-cooking-results-compared-aPpAt8D1Agy5
+- 한국전력 사이버지점 주택용 전기요금표(kepco.co.kr): https://cyber.kepco.co.kr/ckepco/front/jsp/CY/E/E/CYEEHP00101.jsp
+- 필립스 에어프라이어 HD9200/91 사양서(philips.com): https://www.documents.philips.com/assets/20220330/7aaadf816dbb42209517ae6800f89393.pdf
+- 국가기술표준원 「에어프라이어 안전 사용법」(motir.go.kr): https://www.motir.go.kr/kor/article/ATCL8764a1224/155119177/view
+
+정확한 수치는 모델·현장별 확인 필요
+상담문의 · 하마준수 (카톡 채널에 '에어프라이어'라고 보내 주세요)
+카카오톡 상담: http://pf.kakao.com/_sxbyeX/chat ('에어프라이어'라고 보내 주세요)
+
+#하마준수 #에어프라이어 #오븐 #전기요금

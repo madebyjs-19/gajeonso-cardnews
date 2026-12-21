@@ -1,0 +1,1 @@
+20261221 | 에어프라이어 vs 오븐 전기요금: 통닭 1마리 0.54 vs 1.157kWh(Which? 실측), 누진 3단계면 에어 166원·오븐 356원(한전 단가 계산), 여러 명·여러 요리면 오븐 검토, 위해정보 34.7% 화재·발연·과열(국표원) | B | ice | 8장 compare, table, formula, compare, checklist, table
