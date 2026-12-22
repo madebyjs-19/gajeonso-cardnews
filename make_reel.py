@@ -1,14 +1,14 @@
 # 사용: python3.13 make_reel.py out/YYYYMMDD [1,2,3,마지막장] [결과.mp4]   (기본: 1,2,3 과 마지막 장)
 # 카드 JPG 로 1080x1920 릴스(mp4, 15초)를 만든다. 결과: <dir>/reel.mp4 (세 번째 인자로 바꿀 수 있음)
 # Actions 는 Flow 영상이 없는 날 이것으로 카드 슬라이드 릴스를 만들어 대신 발행한다(approval_publish.py).
-# 연구소 리포트 디자인 틀: 모눈 배경·모서리 크롭 마크·IBM Plex Mono 라벨·Pretendard 제목(카드 design "lab" 과 같은 색).
-# - 상단에 "HAMAJUNSU LAB · REEL" 라벨과 훅 자막(deck.json 의 reel_hook, 없으면 1장 제목, deck.json 이 없으면 <dir>/ig.txt 첫 줄)
+# V2 Navy Blueprint 틀: 네이비 바탕·옅은 모눈·큰 훅 제목·얇은 구분선(카드 design "v2" 와 같은 색·글꼴, v2_cards.py 사용).
+# - 상단에 "하마준수 LAB · REEL" 라벨과 훅 자막(deck.json 의 reel_hook, 없으면 1장 제목, deck.json 이 없으면 <dir>/ig.txt 첫 줄)
 # - 가운데 카드(느린 줌인, 장 사이 전환), 마지막에 1장으로 되돌아가 반복 재생을 유도
-# - 하단에 마지막 장부터 "SAVE" 저장 유도 자막(deck.json 의 reel_cta 로 변경 가능)
+# - 하단에 마지막 장부터 주황 상자의 저장 유도 자막(deck.json 의 reel_cta 로 변경 가능)
 # - 합성 BGM(저작권 없음, 저음량)
 import sys, subprocess, os, json, tempfile
-from PIL import Image, ImageDraw, ImageFont
-import reel_overlay
+import v2_cards as v2
+from v2_cards import St
 
 d = sys.argv[1]
 last = 1
@@ -16,14 +16,11 @@ while os.path.exists(os.path.join(d, f"card{last + 1}.jpg")):
     last += 1
 pick = [int(x) for x in (sys.argv[2] if len(sys.argv) > 2 and sys.argv[2] else f"1,2,3,{last}").split(",")]
 out = sys.argv[3] if len(sys.argv) > 3 else os.path.join(d, "reel.mp4")
-reel_overlay.ensure_fonts()  # fonts/ 는 커밋하지 않으므로 없으면 내려받는다
+v2.ensure_fonts()  # fonts/ 는 커밋하지 않으므로 없으면 내려받는다
 HOLD, FADE, LOOP_HOLD = 3.0, 0.5, 2.5   # 4장×3초 + 되돌아가기 2.5초 + 전환 0.5초 = 15초
 FPS = 30
 W, H = 1080, 1920
 CARD_X, CARD_Y, CARD_W, CARD_H = 60, 400, 960, 1200   # 카드 자리(원본 1080x1350 을 같은 비율로 축소)
-NAVY, BLUE, ORANGE, GRAY = (0x1A, 0x2A, 0x4A), (0x2F, 0x60, 0xAF), (0xFF, 0x8A, 0x3D), (0x6B, 0x76, 0x88)
-PAPER = (0xFD, 0xFE, 0xFE)
-GRID = tuple(round(PAPER[i] * 0.94 + NAVY[i] * 0.06) for i in range(3))  # gen_cards.py LAB["white"]["grid"] 와 같은 값
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 hook, cta = "", "저장해두고 필요할 때 꺼내보세요"
@@ -39,71 +36,32 @@ else:
         hook = next((ln.strip() for ln in open(ig, encoding="utf-8") if ln.strip()), "")
 
 
-def fnt(name, px):
-    return ImageFont.truetype(os.path.join(HERE, "fonts", name), px)
-
-
-def mono(dr, x, y, text, px, fill, track=0.1):
-    """IBM Plex Mono 라벨(자간 넓게). 다음 글자를 쓸 x 를 돌려준다."""
-    f = fnt("IBMPlexMono-SemiBold.ttf", px)
-    for ch in text:
-        dr.text((x, y), ch, font=f, fill=fill)
-        x += dr.textlength(ch, font=f) + px * track
-    return x
-
-
-def wrap(dr, text, f, width):
-    words, lines, cur = text.split(), [], ""
-    for wd in words:
-        t = (cur + " " + wd).strip()
-        if dr.textlength(t, font=f) > width and cur:
-            lines.append(cur); cur = wd
-        else:
-            cur = t
-    return lines + [cur] if cur else lines
-
-
 def frame_png(path):
-    """배경 틀: 모눈 + 크롭 마크 + 상단 라벨·훅 + 카드 테두리."""
-    im = Image.new("RGB", (W, H), PAPER)
-    dr = ImageDraw.Draw(im)
-    for k in range(0, H // 54 + 2):
-        p = k * 54 - 2
-        if p < W: dr.rectangle((p, 0, p + 1, H), fill=GRID)
-        if p < H: dr.rectangle((0, p, W, p + 1), fill=GRID)
-    m, ln, wd = 40, 56, 4
-    for cy in ("t", "b"):
-        for cx in ("l", "r"):
-            x = m if cx == "l" else W - m; y = m if cy == "t" else H - m
-            sx = 1 if cx == "l" else -1; sy = 1 if cy == "t" else -1
-            dr.rectangle((min(x, x + sx * ln), min(y, y + sy * wd), max(x, x + sx * ln), max(y, y + sy * wd)), fill=NAVY)
-            dr.rectangle((min(x, x + sx * wd), min(y, y + sy * ln), max(x, x + sx * wd), max(y, y + sy * ln)), fill=NAVY)
-    x = mono(dr, 96, 118, "HAMAJUNSU LAB", 26, BLUE)
-    x = mono(dr, x, 118, " · ", 26, BLUE)
-    mono(dr, x, 118, "REEL", 26, ORANGE)
+    """배경 틀: 네이비 모눈 + 상단 라벨·구분선·훅 제목."""
+    c = v2.Card("navy", W, H)
+    c.grid()
+    x0, x1 = CARD_X, CARD_X + CARD_W
+    x = c.text(x0, 122, "하마준수 LAB", v2.HD, c.t["title"])
+    c.text(x + 14, 122, "·  REEL", v2.HDL, c.t["label"])
+    c.rule(150, c.t["rule"], 2, x0, x1)
     if hook:
-        px = 64
-        while True:  # 두 줄 안에 들어갈 때까지 글자를 줄인다
-            f = fnt("Pretendard-ExtraBold.otf", px)
-            lines = wrap(dr, hook, f, W - 192)
-            if len(lines) <= 2 or px <= 44:
+        st, ls = v2.fit(hook, CARD_W, 2, range(80, 42, -2), max_h=210, lh=1.25)
+        for px in range(st.px, 49, -2):  # 낱말 중간("세척·/건조")에서 끊기면 조금 줄여 띄어쓰기에서 끊는다
+            t = St(px, 700, -.045); w = v2.wrap(hook, t, CARD_W)
+            if len(w) <= 2 and " ".join(w) == " ".join(hook.split()):
+                st, ls = t, w
                 break
-            px -= 4
-        lh = int(px * 1.28)
-        y = 172 + (2 - min(len(lines), 2)) * lh // 2
-        for t in lines[:2]:
-            dr.text((96, y), t, font=f, fill=NAVY)
-            y += lh
-    dr.rectangle((CARD_X - 4, CARD_Y - 4, CARD_X + CARD_W + 3, CARD_Y + CARD_H + 3), outline=NAVY, width=4)
-    im.save(path)
+        ls = ls[:2]
+        c.lines(x0, 166 + (218 - len(ls) * st.px * 1.25) / 2, ls, st, c.t["title"], 1.25, vs=c.t["pop"])
+    c.out().save(path)
 
 
 def cta_png(path):
-    im = Image.new("RGBA", (W, 120), (0, 0, 0, 0))
-    dr = ImageDraw.Draw(im)
-    x = mono(dr, 96, 22, "SAVE", 26, ORANGE)
-    dr.text((x + 22, 14), cta, font=fnt("Pretendard-Bold.otf", 40), fill=NAVY)
-    im.save(path)
+    c = v2.Card("orange", W, 120, clear=True)
+    c.rect(CARD_X, 0, CARD_X + CARD_W, 108, v2.ORANGE)
+    st, ls = v2.fit(cta, CARD_W - 80, 1, range(44, 28, -2), track=-.035)
+    c.text(CARD_X + 40, 54 + st.px * .36, ls[0], st, v2.NAVY)
+    c.out().save(path)
 
 
 tmp = tempfile.mkdtemp()

@@ -15,11 +15,11 @@ SKILL = HERE.parent
 
 # 원본에서 그대로 가져올 파일·폴더 (cards/, log/, plan/, 로고·QR·진행자 이미지 등 가전소 전용 자료는 가져오지 않는다)
 INCLUDE = [
-    "gen_cards.py", "approval_publish.py", "publish.py", "publish_reel.py", "make_reel.py", "reel_overlay.py",
+    "gen_cards.py", "v2_cards.py", "make_reel_title.py", "approval_publish.py", "publish.py", "publish_reel.py", "make_reel.py", "reel_overlay.py",
     "collect_metrics.py", "topic_request.py", "ROUTINE_PROMPT.md", "CLAUDE.md", ".gitignore",
     ".github/workflows/publish-on-approval.yml", ".github/workflows/metrics.yml",
     ".github/workflows/meta-check.yml", ".github/workflows/topic-request.yml",
-    "design/blueprints", "assets/blueprints", "docs/reel_host.md",
+    "design/blueprints", "assets/blueprints", "assets/blueprints_v2", "docs/reel_host.md",
 ]
 RENAME = {"log/reports/20261017.md": "docs/report_example.md"}  # 주간 리포트 형식 예시
 TEXT_EXT = {".py", ".md", ".yml", ".yaml", ".sh", ".html", ".txt", ".json", ".gitignore", ".svg"}

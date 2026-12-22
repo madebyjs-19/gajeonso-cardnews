@@ -6,7 +6,6 @@
 """
 import itertools, os, re, urllib.request
 from functools import lru_cache
-import qrcode
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -63,7 +62,7 @@ def ensure_fonts():
                 urllib.request.urlretrieve(url, p + ".part"); os.replace(p + ".part", p); break
             except Exception as e:
                 if i == 2:
-                    raise SystemExit(f"V2_FONT_ERROR: {name} 내려받기 실패 - {e}")
+                    raise RuntimeError(f"V2_FONT_ERROR: {name} 내려받기 실패 - {e}")
 
 
 @lru_cache(maxsize=None)
@@ -128,7 +127,7 @@ def _wrap1(s, st, mw):
         if max(ws) > mw: continue
         cost = sum((max(ws) - x) ** 2 for x in ws) / max(ws) ** 2
         for i, c in enumerate(cut):
-            if not tk[c][1]: cost += .12
+            if not tk[c][1]: cost += .35
             elif ls[i][-1] in ",.?!:·": cost -= .3
             if _join(tk[:c]).count("'") % 2: cost += .5  # 따옴표 안에서는 끊지 않는다
             if tk[c][0] in ("줄", "수", "것", "곳", "때", "등", "번"): cost += .5
@@ -158,15 +157,17 @@ def fit(s, mw, max_lines, sizes, wt=700, track=-0.045, max_h=None, lh=1.2, serif
 
 # ---------- 캔버스 ----------
 class Card:
-    def __init__(self, bg):
-        self.bg, self.t = bg, T[bg]
-        self.img = Image.new("RGB", (W * S, H * S), BG[bg]); self.d = ImageDraw.Draw(self.img)
+    def __init__(self, bg, w=W, h=H, clear=False):
+        """w·h: 릴스는 1080x1920. clear=True 면 투명 바탕(영상 위에 얹는 자막·QR 패널)."""
+        self.bg, self.t, self.w, self.h = bg, T[bg], w, h
+        self.img = Image.new("RGBA", (w * S, h * S), (0, 0, 0, 0)) if clear else Image.new("RGB", (w * S, h * S), BG[bg])
+        self.d = ImageDraw.Draw(self.img)
         self.illust = False
 
     def grid(self):
         if self.t["grid"]:
-            for p in range(L - 2, W, 84): self.rect(p, 0, p + 2, H, self.t["grid"])
-            for p in range(L - 2, H, 84): self.rect(0, p, W, p + 2, self.t["grid"])
+            for p in range(L - 2, self.w, 84): self.rect(p, 0, p + 2, self.h, self.t["grid"])
+            for p in range(L - 2, self.h, 84): self.rect(0, p, self.w, p + 2, self.t["grid"])
 
     def rect(self, x1, y1, x2, y2, col): self.d.rectangle((round(x1 * S), round(y1 * S), round(x2 * S) - 1, round(y2 * S) - 1), fill=col)
     def rule(self, y, col=None, w=2, x1=L, x2=R): self.rect(x1, y, x2, y + w, col or self.t["rule"])
@@ -193,11 +194,14 @@ class Card:
 
     def paste(self, im, x, y): self.img.paste(im, (round(x * S), round(y * S)), im if im.mode == "RGBA" else None)
 
+    def out(self): return self.img.resize((self.w, self.h), Image.LANCZOS)
+
     def save(self, base):
         o = self.img.resize((W, H), Image.LANCZOS); o.save(base + ".png"); o.save(base + ".jpg", quality=95, subsampling=0)
 
 
 def qr_img(px):
+    import qrcode  # Actions(릴스 합성)에는 없으므로 카드의 QR 을 그릴 때만 부른다
     q = qrcode.QRCode(border=0, box_size=1, error_correction=qrcode.constants.ERROR_CORRECT_M); q.add_data(QR_URL); q.make(fit=True)
     m = q.make_image(fill_color="black", back_color="white").convert("RGB"); pad = round(px * .09)
     out = Image.new("RGB", (px * S, px * S), "white"); n = (px - 2 * pad) * S
