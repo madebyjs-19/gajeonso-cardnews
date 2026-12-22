@@ -5,6 +5,7 @@
   python3 gen_cards.py deck.json OUTDIR
 deck.json 형식은 DECK_SPEC.md 참고. 결과: OUTDIR/card1~N.png (1080x1350) + card1~N.jpg (Instagram 업로드용). N 은 기본 7장, 최대 9장(예전 5장 덱도 허용)
 deck.json 에 "cover_style": "v2" 를 넣으면 1장(cover·product_cover)이 새 표지 디자인(Do Hyeon 제목, 제품 영역 카드, VS 배지)으로 만들어진다.
+deck.json 에 "design": "v2" 를 넣으면 모든 장이 V2 'Navy Blueprint' 디자인(v2_cards.py)으로 만들어진다. 표지 로고도 자동으로 들어간다(현재 기본).
 deck.json 에 "design": "lab" 을 넣으면 모든 장이 연구소 리포트 디자인(모눈 배경·FILE 라벨·스펙 시트·도면 일러스트)으로 만들어진다.
   이때 "illust:종류" 는 assets/blueprints/ 의 도면을 쓰고, 1장 오른쪽 위는 stamp_logo.py 용 로고 칸으로 비워 둔다.
 """
@@ -1638,7 +1639,9 @@ LEFT_ALIGNED = {"checklist", "review", "deal", "steps"}  # 문서 레이아웃: 
 
 def render(deck, outdir):
     global USE_DISPLAY
-    ensure_fonts()
+    v2_design = deck.get("design") == "v2"
+    if not v2_design:
+        ensure_fonts()
     os.makedirs(outdir, exist_ok=True)
     cards = deck["cards"]
     assert 5 <= len(cards) <= 9, f"게시물은 7~9장(예전 덱은 5장)이어야 합니다: 지금 {len(cards)}장"
@@ -1649,6 +1652,10 @@ def render(deck, outdir):
     lab = deck.get("design") == "lab"
     m = re.search(r"(\d{8})", os.path.basename(os.path.normpath(outdir)))
     ctx = {"run": str(deck.get("run") or (m.group(1) if m else "00000000"))[-4:], "total": len(cards)}
+    if v2_design:  # V2 'Navy Blueprint' 디자인: v2_cards.py 가 표지 로고까지 넣는다
+        import v2_cards
+        v2_cards.render(deck, outdir, ctx["run"])
+        return outdir
     for i, spec in enumerate(cards, 1):
         kind = spec["type"]
         if lab and not (kind == "cover" and spec.get("logo")):  # 연구소 리포트 디자인 (브랜드 소개 logo:true 표지만 기존 레이아웃)

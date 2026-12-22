@@ -88,7 +88,7 @@
    - 결과를 네이비 배경 위에 합성해서 직접 열어 확인한다. 윤곽이 지저분하거나 제품이 잘리면 다른 이미지로 다시 시도한다(최대 5회).
    - 이미 투명 PNG인 이미지는 그대로 쓴다.
 3. 적합한 실물 이미지를 끝내 못 찾았거나 배경 제거가 안 되면 사용자에게 묻지 말고, 브랜드 스타일 일러스트를 넣는다.
-   - 카드 spec 의 image(표지는 product_cover 의 image)에 "illust:종류"를 쓰면 생성기가 제품 도면(assets/blueprints/)을 넣는다. 종류: stick_vacuum(무선청소기), robot_vacuum(로봇청소기), fridge(냉장고), kimchi_fridge(김치냉장고), washer(세탁기, 드럼형), washer_drum(드럼세탁기), washer_top(통돌이 세탁기), dryer(건조기), tv, aircon(벽걸이 에어컨), stand_aircon(스탠드 에어컨), air_purifier(공기청정기), microwave(전자레인지·오븐), dishwasher(식기세척기), styler(의류관리기), water_purifier(정수기), induction(인덕션·전기레인지), generic(그 외).
+   - 카드 spec 의 image(표지는 product_cover 의 image)에 "illust:종류"를 쓰면 생성기가 제품 도면(assets/blueprints_v2/)을 넣는다. 종류: stick_vacuum(무선청소기), robot_vacuum(로봇청소기), fridge(냉장고), kimchi_fridge(김치냉장고), washer(세탁기, 드럼형), washer_drum(드럼세탁기), washer_top(통돌이 세탁기), dryer(건조기), tv, aircon(벽걸이 에어컨), stand_aircon(스탠드 에어컨), air_purifier(공기청정기), microwave(전자레인지·오븐), dishwasher(식기세척기), styler(의류관리기), water_purifier(정수기), induction(인덕션·전기레인지), generic(그 외).
    - 도면에는 주제 부품 한 곳이 오렌지로 표시되어 있다(예: 무선청소기=배터리, 건조기=필터, TV=대각선 인치, 냉장고=설치 폭). 세로형 제품은 표지 오른쪽, 가로형(robot_vacuum, tv, aircon, microwave, induction)은 표지 위쪽에 들어간다.
    - 제품군에 가장 가까운 종류를 고른다. 드럼 vs 통돌이처럼 같은 제품군의 두 방식을 비교하는 표지는 washer_drum + washer_top 을 쓴다. 일러스트를 쓴 카드에는 "※ 이해를 돕기 위한 일러스트입니다"가 자동으로 표기된다.
    - 일러스트는 특정 모델의 실물처럼 보이게 꾸미지 않는다(모델명·로고·고유 디자인 표현 금지). approval.txt 에 "제품 이미지: 일러스트 사용"이라고 명시한다.
@@ -102,10 +102,10 @@
 [생성 방법]
 1. 저장소의 gen_cards.py 와 hamajunsu_logo.png 가 있는지 확인한다.
    없으면 카드를 만들지 말고 step5(중단 기록)로 간다.
-2. 필요한 패키지: python3.13 -m pip install pillow qrcode numpy. 폰트는 스크립트가 자동으로 내려받는다(fonts/, 커밋하지 않는다): 제목·본문 Pretendard(ExtraBold 포함), 라벨·숫자용 IBM Plex Mono.
-   Plex Mono 다운로드가 실패하면 생성기가 "MONO_FONT_FALLBACK" 를 출력한다. 이 문구가 출력되면 approval.txt 에 "라벨 폰트: 대체 폰트 사용"이라고 명시한다.
-3. deck.json 을 작성한다. 디자인은 "연구소 리포트"(design: "lab")를 쓴다.
-   { "design": "lab", "cover_color": "navy|ice|white|orange",
+2. 필요한 패키지: python3.13 -m pip install pillow qrcode numpy. 폰트는 스크립트가 자동으로 내려받는다(fonts/, 커밋하지 않는다): 한글 Noto Sans KR, 부제 Noto Serif KR, 영문·숫자 Manrope.
+   "V2_FONT_ERROR" 로 멈추면 한 번 더 실행한다. 그래도 안 되면 그 회차만 design 을 "lab" 으로 바꿔 만들고, 아래 [예비: lab 디자인 로고 합성]대로 로고를 넣은 뒤 approval.txt 에 "V2 디자인 미적용(글꼴 내려받기 실패)"이라고 적는다.
+3. deck.json 을 작성한다. 디자인은 V2 "Navy Blueprint"(design: "v2")를 쓴다.
+   { "design": "v2", "cover_color": "navy|ice|white|orange",
      "cards": [ 카드 7~9개 — 맨 앞은 표지, 맨 끝은 cta ] }
    (예전 회차를 예전 디자인으로 다시 만들 때만 "design" 대신 "cover_style": "v2" 를 쓴다.)
    카드 유형 (type):
@@ -126,8 +126,10 @@
    - poster  : mode "headline" → tag, headline(최대 3줄), highlight, subtitle, burst_top/burst_main/burst_sub, image, note, bg(orange|blue|navy)
                mode "benefits" → title, subtitle, items[[혜택명,설명,값(선택)]…](최대 4), note, bg
 4. 실행: python3.13 gen_cards.py deck.json out/RUN  → out/RUN/card1~N.png 와 card1~N.jpg(N=총 장수)가 만들어진다. JPG(1080×1350)를 업로드·발행에 쓴다.
-   만든 card1~N 을 모두 직접 열어 [표지 디자인 규칙]대로 그려졌는지(모눈 배경, 왼쪽 위 FILE 라벨, 오른쪽 위 빈 로고 칸, 도면 또는 제품 컷) 확인한다. 모눈 배경이 없는 예전 방식 카드가 나오면 직접 새로 그리지 말고 그대로 진행하되, approval.txt 에 "연구소 디자인 미적용(생성기 업데이트 필요)"이라고 명시한다.
-5. 생성이 끝나면 곧바로 [대표 로고] 규칙대로 card1 에 로고를 넣고 확인한다. 이 단계가 끝나기 전에는 step4 로 가지 않는다.
+   출력에 V2_OK 가 나와야 한다. V2_OVERFLOW 가 나오면 해당 문구를 줄여 다시 만든다.
+   제목 줄바꿈이 어색하면(뜻 단위가 끊기면) title 에 "\n" 을 넣어 끊을 곳을 정한다.
+   만든 card1~N 을 모두 직접 열어 [표지 디자인 규칙]대로 그려졌는지(오른쪽 위 로고, 큰 제목, 얇은 구분선, 도면 또는 제품 컷, 글자 겹침·잘림 없음) 확인한다.
+5. 표지 로고는 생성기가 자동으로 넣는다. stamp_logo.py 를 실행하지 않는다(로고가 두 번 들어간다).
 6. 릴스는 매 회차 올라간다. 사용자가 Flow 영상을 보내면 그 영상으로, 보내지 않으면 Actions 가 승인 후 card1·2·3·5 와 ig.txt 첫 줄(상단 훅 자막)로 카드 슬라이드 릴스(make_reel.py)를 만들어 대신 발행한다. 그래서 ig.txt 첫 줄은 릴스 상단 자막으로도 읽히게 짧고 분명하게 쓴다. 이 루틴은 reel.mp4 를 만들거나 푸시하지 않는다.
 7. Flow 영상 프롬프트·팝업 자막·이미지 자료 (사용자가 Google Flow 에서 영상을 만들어 텔레그램으로 보내면 Actions 가 그 영상으로 릴스를 발행한다. 보내지 않으면 6번의 카드 슬라이드 릴스가 발행된다.)
    영상 길이·구성: **총 15초 = 요약 타이틀 이미지 1.5초 + Flow 영상 14초(0.5초 전환 겹침).**
@@ -235,35 +237,30 @@
 - 표지 제목은 사실 요약형과 질문·손실형("이거 모르면 매달 N원 더 냅니다")을 번갈아 쓴다(직전 회차가 사실형이면 이번엔 질문·손실형). 단, 근거가 확인된 수치만 쓰고 과장하지 않으며, approval.txt 에 이번 표지 제목 형태(사실형/질문·손실형)를 적는다.
 - 내용 카드 제목도 그 장만 봐도 핵심을 얻는 결론형으로 쓴다(특히 1~3장이 각각 독립적인 미끼 역할).
 - 제목·부제의 수치는 본문 카드와 출처에서 확인된 값이어야 한다.
-- 로고는 항상 표지 우측 상단(x=880~990, y=60~210)에 넣는다(stamp_logo.py 의 top-right). top-right 에 자리가 없어 다른 위치로 합성되면 deck.json 을 고쳐 제목·태그가 우측 상단을 침범하지 않게 다시 만든 뒤 합성한다.
+- 로고는 항상 표지 우측 상단에 들어간다(생성기 자동). 
 
-[표지 디자인 규칙: 연구소 리포트(design "lab") — 생성기가 자동으로 그린다. 이 규칙은 결과 확인용]
-목표: '가전, 제대로 알고 사는 곳'을 연구소 설계 도면처럼 보여 준다. 큰 제목과 제품 도면으로 피드에서 눈에 띄게 하고, 내용 카드는 스펙 시트처럼 정리한다.
-- 공통 모티프(모든 장): 54px 모눈 배경, 네 모서리 크롭 마크, 왼쪽 위 FILE 라벨(IBM Plex Mono), 흰 스펙 시트 패널(네이비 3px 테두리), 페이지 번호 "01/07"(뒤 숫자는 총 장수, 생성기가 자동).
-- 폰트: 제목·본문 Pretendard(제목 ExtraBold), 라벨·숫자·페이지 번호는 IBM Plex Mono.
-- 1장 표지 레이아웃(1080×1350)
-  1) 왼쪽 위: "하마준수 LAB · FILE MMDD · 제품군" 라벨(FILE 번호는 회차 날짜).
-  2) 오른쪽 위(x=820~1040, y=24~252): 모눈 없는 빈 로고 칸. stamp_logo.py 가 이 칸에 로고를 넣는다(LOGO_OK top-right).
-  3) 세로형 제품: 오른쪽 칸(x=570~1010)에 도면 또는 제품 컷을 바닥선 위에 세운다. 제목은 왼쪽 칸(폭 470px), 태그 y=470, 제목 y=550부터 최대 112px.
-     가로형 제품(robot_vacuum, tv, aircon, microwave, induction 또는 가로로 긴 사진): 도면을 위쪽(y=250~610)에 두고 제목은 아래에 전체 폭으로.
-     제품 2개(비교형): 오른쪽 칸 위아래 + 가운데 주황 "VS" 원.
-  4) 부제: 제목 바로 아래 Pretendard Medium 30px, 최대 2줄.
-  5) 일러스트(도면)를 쓴 경우 왼쪽 아래에 "※ 이해를 돕기 위한 일러스트입니다". 맨 아래 "01/총장수"와 "SWIPE →".
-  6) 콘센트 심볼은 표지에서 쓰지 않는다(로고 칸 자리).
-- 표지색별 색 조합(모눈 색은 배경에 맞춰 자동)
-  | cover_color | 배경 | 제목 | 부제 | 태그 알약 | 도면 선 |
-  | navy   | #1A2A4A | #F7F8FA | #DCE8F5 | 주황, 네이비 글씨 | 아이스블루 |
-  | ice    | #DCE8F5 | #1A2A4A | #6B7688 | 네이비, 오프화이트 글씨 | 네이비 |
-  | white  | #FDFEFE | #1A2A4A | #6B7688 | 아이스블루, 네이비 글씨 | 네이비 |
-  | orange | #FF8A3D | #1A2A4A | #1A2A4A | 네이비, 오프화이트 글씨 | 네이비(강조는 흰색) |
-- 강조 방식: 밑줄·형광펜 바 같은 장식 강조는 쓰지 않는다. 주황은 태그, FILE 번호, 도면의 강조 부품, VS 원, 특가 가격, 스텝의 마지막 단계에만 쓴다.
-- 내용 카드 배경: table·compare·contact 는 아이스블루, 나머지와 CTA 는 흰색(카드 spec 의 bg 로 바꿀 수 있다). 마지막 장 CTA 는 네이비 '상담 접수증'(질문 → 점선 → QR·DM 안내) 아래에 원형 로고와 "가전, 제대로 알고 사는 곳".
+[표지 디자인 규칙: V2 Navy Blueprint(design "v2") — 생성기(v2_cards.py)가 자동으로 그린다. 이 규칙은 결과 확인용]
+목표: 모던·깔끔·심플·프리미엄. 할인 광고 계정이 아니라 '가전을 제대로 알고 사도록 돕는 전문 상담 브랜드'로 보이게 한다. 도면·비교표·상담 티켓 구조는 유지하고, 상자 대신 큰 제목·넓은 여백·얇은 구분선으로 정리한다.
+- 공통: 좌우 여백 84px, 위쪽 라벨과 얇은 선, 페이지 번호 "01/07". 옅은 모눈은 navy·ice 배경에만 있다. 모서리 크롭 마크·콘센트 심볼·흰 스펙 시트 상자·알약 태그는 쓰지 않는다.
+- 폰트: 한글 Noto Sans KR(제목 Bold), 부제·후기 Noto Serif KR Medium, 영문·숫자 Manrope.
+- 1장 표지(1080×1350)
+  1) 왼쪽 위 "하마준수 LAB · FILE MMDD · 제품군", 오른쪽 위 하마준수 로고.
+  2) 가로형 제품(robot_vacuum, tv, aircon, microwave, induction 또는 가로로 긴 사진)은 위쪽, 세로형은 오른쪽. 제품 2개(비교형)는 오른쪽 위아래 + 주황 "VS" 원.
+  3) 태그(글자만) → 큰 제목 → 명조 부제를 아래쪽에 맞춘다. 제목의 "vs" 만 주황.
+  4) 맨 아래 "01/총장수", 일러스트 안내, "SWIPE →".
+- 표지색: navy #1A294B / ice #DDE8F7 / white #FDFFFF / orange #FF8A3D. 선택 기준은 step1 의 [표지 색·카드 구성 선정] 그대로.
+- 강조 방식: 밑줄·짧은 막대·형광펜 같은 장식 강조는 쓰지 않는다. 주황은 vs, 도면의 강조 부품, 단계의 마지막 번호, 할인율, 상담 문구에만 쓴다.
+- 내용 카드 배경: table·compare·contact 는 ice, 나머지는 white(카드 spec 의 bg 로 바꿀 수 있다).
+- 마지막 장 CTA: 위 네이비(저장 문구는 흰색) → 절취선 → 아래 흰 바탕에 큰 QR, DM 안내, 주황 상자의 상담 키워드 문구 → 원형 로고와 "가전, 제대로 알고 사는 곳". dm 의 마지막 줄은 QR 옆에, 앞줄은 네이비 쪽 부제로 들어가므로 마지막 줄은 짧은 DM 안내로 쓴다.
 
 [대표 로고: 모든 게시물의 1장(표지)에 항상 삽입]
 - 로고 원본은 저장소의 hamajunsu_logo.png 하나뿐이다. 다시 그리거나 모양·비율·글자를 바꾸지 않는다.
 - 흰색·오프화이트로 반전한 로고는 쓰지 않는다. 항상 네이비 라인 로고이고, 어두운 배경(navy)에서는 아이스블루 둥근 배지 위에 올린다.
-- 브랜드 소개 게시물: 1장 cover 에 logo:true 를 지정한다(표지 white). 이 경우 아래 합성은 하지 않는다.
-- 그 외 모든 게시물: python3.13 stamp_logo.py out/RUN/card1.png  (card1.png·card1.jpg 함께 갱신. 새로 만든 card1.png 에 한 번만 실행)
+- design "v2" 는 생성기가 위 규칙대로 로고를 넣는다. 만든 card1 을 직접 열어 로고가 선명하고 제목·제품과 겹치지 않는지 확인한다. 로고가 없는 1장은 푸시하지 않는다.
+- 브랜드 소개 게시물: 1장 cover 에 logo:true 를 지정한다(표지 white, 큰 로고).
+
+[예비: lab 디자인 로고 합성 — 글꼴 문제로 design "lab" 을 쓴 회차에만]
+- python3.13 stamp_logo.py out/RUN/card1.png  (card1.png·card1.jpg 함께 갱신. 새로 만든 card1.png 에 한 번만 실행)
   stamp_logo.py 는 항상 아래 코드로 새로 써서 쓴다. 커밋하지 않고, 사용 후 지운다.
 - 출력이 LOGO_OK 면 완료. NO_CLEAR_SPOT 이면 python3.13 stamp_logo.py out/RUN/card1.png --force.
 - 합성 후 card1 을 직접 열어 로고가 선명한지, 제목·제품 이미지·QR·페이지 번호와 겹치지 않는지 확인한다. 겹치면 deck.json 을 고쳐 다시 만든 뒤 다시 합성한다.
@@ -339,7 +336,7 @@ if __name__ == "__main__":
 ```
 
 [포스터형: 유형 C(혜택·행사) 전용]
-- 큰 헤드라인(최대 3줄), 강조 줄 하이라이트(네이비 상자), 원형 스탬프 배지(burst_*, 핵심 혜택 한 가지), 번호 붙은 큰 혜택 카드, 큰 숫자를 쓴다.
+- 큰 헤드라인(최대 3줄), 핵심 혜택 한 가지를 큰 숫자(burst_*)로, 나머지 혜택은 번호 붙은 줄로 정리한다.
 - 구성 예(7장): 1 poster(headline) → 2 poster(benefits) → 3 table(기간·조건) → 4 steps(참여·신청 방법) → 5 poster(headline, 제품 이미지) 또는 compare(행사가 vs 평소가, 확인된 값만) → 6 checklist(유의사항) → 7 cta.
 - 버스트 배지의 수치와 기간·조건은 공식 출처로 확인된 것만 쓴다. 확인되지 않으면 비운다.
 - 형광색·이모지는 쓰지 않는다. 과장·느낌표 남발 금지.
@@ -369,13 +366,13 @@ if __name__ == "__main__":
 - 같은 유형은 최대 2번, 연달아 쓰지 않는다. 내용 카드에 3가지 이상 유형을 섞는다.
 
 [디자인 규칙 요약(생성기에 반영됨)]
-- 캔버스 1080×1350. 연구소 리포트 디자인: 제목·본문 Pretendard, 라벨·숫자 IBM Plex Mono. 도면 원본은 design/blueprints/(수정 후 render_png.sh 로 assets/blueprints/ 갱신).
-- 색: 딥 네이비 #1A2A4A, 시그니처 블루 #2F60AF, 아이스 블루 #DCE8F5, 화이트 #FDFEFE, 오프화이트 #F7F8FA, 웜 그레이 #6B7688, 라이트 그레이 #9AA6B2, 오렌지 #FF8A3D.
+- 캔버스 1080×1350. V2 디자인: 한글 Noto Sans KR·Noto Serif KR, 영문·숫자 Manrope. 도면 원본은 design/blueprints/(수정 후 render_png_v2.py 로 assets/blueprints_v2/ 갱신).
+- 색: 딥 네이비 #1A294B, 블루프린트 #DDE8F7, 로열 블루 #264A79, 오렌지 #FF8A3D, 클린 화이트 #FDFFFF, 뮤트 슬레이트 #68798C, 구분선 #CBD9E6.
 - 이모지·과장 표현·형광색·느낌표 남발 금지.
 
 [상담 배지: 생성기가 자동 처리]
 - 카카오톡 채널 QR(http://pf.kakao.com/_sxbyeX/chat) + "상담문의 · 하마준수". 내용 카드는 우측 하단 작은 배지, 마지막 장은 상담 접수증 안의 큰 QR. 1장 표지는 QR 대신 로고 칸을 둔다.
-- "롯데하이마트 정왕역점" 및 매장 안내·위치·연락처 문구는 카드·캡션·메시지 어디에도 쓰지 않는다.
+- "롯데하이마트 정왕역점" 및 매장 안내·위치·연락처 문구는 카드·캡션·메시지 어디에도 쓰지 않는다. 행사·사전예약 카드도 예외가 아니다.
 
 [말투]
 - 존댓말. "~합니다 / ~드릴게요 / ~주세요" 중심. 판매 유도 최소화.
@@ -450,7 +447,7 @@ if __name__ == "__main__":
        [하마준수 카드뉴스 승인 요청 RUN]
        주제 한 줄 요약 / 유형 / 표지색·총 장수(이유)·내용 카드 유형과 선택 이유 한 줄 /
        사용한 수치와 출처 URL(전체 링크) / 제품 이미지 출처 URL(또는 "제품 이미지: 일러스트 사용")과 사용권 확인 필요 여부 /
-       연구소 디자인 적용 여부·대체 폰트 사용 여부 / 표지 제목 형태(사실형·질문손실형)와 공유 동기 한 줄 /
+       V2 디자인 적용 여부 / 표지 제목 형태(사실형·질문손실형)와 공유 동기 한 줄 /
        주제 선정(계획대로·이슈 우선·예비 주제) / 릴스 컨셉 / 미확인 항목
 2. 커밋 대상은 cards/RUN/, plan/content_plan.md(결과 칸·계획 수정이 있을 때), log/reports/RUN.md(리포트 날) 뿐이다(fonts/, img/, out/, deck.json, stamp_logo.py 는 커밋하지 않는다).
    위 파일 전부를 **한 커밋**으로 묶어 main 에 푸시한다(git pull --rebase origin main 후 git push origin HEAD:main, 네트워크 오류 시 2·4·8·16초 간격 재시도).
