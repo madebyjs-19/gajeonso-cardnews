@@ -444,6 +444,14 @@ if __name__ == "__main__":
 
          #하마준수 #건조기 #제습기 #겨울빨래 #전기요금 #가전꿀팁
    - flow_prompt.txt, reel_captions.txt, (선택) flow_assets.txt, flow_ref/ : step3 의 7번에서 만든 Flow 영상 프롬프트·팝업 자막·이미지 자료(Actions 가 텔레그램으로 보내 준다)
+   - site.json : 하마준수 사이트(www.hamajunsu.com) 가전정보에 올라갈 글. 카드와 같은 내용·수치·출처로 쓰고, 카드에 없는 사실을 새로 넣지 않는다. 발행이 성공한 회차만 hamajunsu-site 저장소가 매주 월·목 아침에 가져가 올린다(모델은 그 저장소를 건드리지 않는다). 본보기: cards/20261223/site.json
+       slug(영문 소문자-하이픈, 주제가 드러나게) / title(1~2줄, 줄마다 24자 이내, vs 는 띄어 쓰면 자동 강조) / sub(궁금증이나 상황 한 문장, 40자) / desc(결론과 핵심 수치, 90자) /
+       topic(구매 가이드·사용법·관리·유지비·안전) / product(냉장고·세탁·건조·TV·에어컨·청소기·공기청정기·주방·계절가전·IT) / item(견적 품목: 냉장고·김치냉장고·세탁기·건조기·TV·에어컨·청소기·식기세척기·그 외) /
+       img(제품 도면 이름: step2_5 일러스트 종류 중 washer 는 washer_drum, robot_vacuum 등 check_site.py 의 IMG 목록) / keyword(상담 키워드) / by(출처 기관) / ask("…를 알려주시면 …부터 안내합니다") / tags(검색어, 띄어쓰기로 구분) /
+       blocks 2~7개: nav(목차 이름), h(그 부분의 결론을 말하는 제목)와 p(문단)·table(head 선택, 2~3칸)·nums([값, 설명] 1~3개)·checks(확인 질문) 중 하나 이상, note(출처·조건) /
+       src: ["출처 이름", "https 주소"] 1~6개(카드에서 확인한 1차 출처) / issue(선택): 리콜·시험 결과·보증 변경처럼 소식인 주제만 {kind(요금·안전·시험·리콜·보증·출시), title, by}
+       글은 존댓말 문장으로 쉽게 쓰고 HTML·이모지는 쓰지 않는다. 시험 연도·기준 조건·"다를 수 있음" 같은 제한은 빼지 않는다.
+       python3.13 check_site.py cards/RUN/site.json 이 SITE_OK 여야 한다. 끝내 고치지 못하면 site.json 만 빼고 푸시하고 approval.txt 에 "사이트 글: 없음(이유)"이라고 적는다(카드 발행은 막지 않는다).
    - weekly_report.txt : step3_5 의 주간 리포트 요약(리포트 날만)
    - meta.txt : 한 줄 "RUN | 주제 | 유형(A~D) | 표지색 | 총 장수 + 내용 카드 유형"
        예: 20261012 | 에어컨 평수 가이드 | B | navy | 7장 formula, table, compare, steps, checklist
@@ -452,7 +460,7 @@ if __name__ == "__main__":
        주제 한 줄 요약 / 유형 / 표지색·총 장수(이유)·내용 카드 유형과 선택 이유 한 줄 /
        사용한 수치와 출처 URL(전체 링크) / 제품 이미지 출처 URL(또는 "제품 이미지: 일러스트 사용")과 사용권 확인 필요 여부 /
        V2 디자인 적용 여부 / 표지 제목 형태(사실형·질문손실형)와 공유 동기 한 줄 /
-       주제 선정(계획대로·이슈 우선·예비 주제) / 릴스 컨셉 / 미확인 항목
+       주제 선정(계획대로·이슈 우선·예비 주제) / 릴스 컨셉 / 사이트 글 제목(site.json 의 title) / 미확인 항목
 2. 커밋 대상은 cards/RUN/, plan/content_plan.md(결과 칸·계획 수정이 있을 때), log/reports/RUN.md(리포트 날) 뿐이다(fonts/, img/, out/, deck.json, stamp_logo.py 는 커밋하지 않는다).
    위 파일 전부를 **한 커밋**으로 묶어 main 에 푸시한다(git pull --rebase origin main 후 git push origin HEAD:main, 네트워크 오류 시 2·4·8·16초 간격 재시도).
    approval.txt 가 main 에 들어가는 순간 GitHub Actions 가 시작되므로, 카드·캡션이 다 준비되기 전에 approval.txt 를 푸시하지 않는다.
