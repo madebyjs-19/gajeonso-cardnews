@@ -141,6 +141,16 @@ def _wrap1(s, st, mw):
 def wrap(s, st, mw): return [x for p in str(s).split("\n") for x in _wrap1(p.strip(), st, mw)]
 
 
+def title_check(s, where):
+    """제목이 조사·서술어가 있는 문장인지 거칠게 본다(ROUTINE_PROMPT.md [제목 문장 규칙])."""
+    s = " ".join(str(s).split()); why = []
+    if re.search(r"(^|\s)vs\.?(\s|$)", s, re.I): why.append('"vs" 는 "와/과, (이)랑"으로 풀어 쓰세요')
+    if not re.search(r"(까|요|다|죠|나|가)[?.!]?$", s): why.append("문장으로 끝나지 않습니다")
+    if len(re.sub(r"\W", "", s)) < 11: why.append("너무 짧습니다. 무엇의 무엇이 궁금한지 드러내세요")
+    if why: print(f"TITLE_CHECK {where}: {' / '.join(why)} - {s}")
+    return not why
+
+
 def fit(s, mw, max_lines, sizes, wt=700, track=-0.045, max_h=None, lh=1.2, serif=False):
     """줄 수·높이 안에 드는 가장 큰 크기. 문구에 줄바꿈이 있고 84px 이상으로 그 줄 수가 지켜지면 그대로 둔다."""
     sizes = list(sizes); want = str(s).count("\n") + 1
@@ -599,7 +609,7 @@ def render_card(spec, n, ctx, cover_color):
     kind = spec["type"]; bg = spec.get("bg") or (cover_color if n == 1 else CONTENT_BG.get(kind, "white"))
     if kind == "cta": bg = "white"
     c = Card(bg if bg in T else "white")
-    if n == 1 and kind in ("cover", "product_cover"): (brand_cover if spec.get("logo") else cover)(c, spec, n, ctx)
+    if n == 1 and kind in ("cover", "product_cover"): title_check(spec.get("title", ""), "표지"); (brand_cover if spec.get("logo") else cover)(c, spec, n, ctx)
     elif kind in ("cta", "product", "poster"): {"cta": cta, "product": product, "poster": poster}[kind](c, spec, n, ctx)
     else:
         c.grid(); head(c, LABEL.get(kind, kind.upper()), f"{n:02d}"); y = 186
